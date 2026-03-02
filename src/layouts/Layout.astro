@@ -1,0 +1,134 @@
+---
+import "../styles/global.css";
+
+interface Props {
+	title: string;
+	description?: string;
+	image?: string;
+	type?: string;
+	publishDate?: Date;
+}
+
+const {
+	title,
+	description = "Největší technologická konference ve střední Evropě zaměřená na AI, Web3 a budoucnost technologií.",
+	image = "/og-image.jpg",
+	type = "website",
+	publishDate = new Date(),
+} = Astro.props;
+
+const canonicalURL = new URL(
+	Astro.url.pathname,
+	Astro.site || "https://tomasastro.cz"
+);
+// Helper formating for ISO date
+const isoDateString = publishDate.toISOString();
+---
+
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<!-- Google Tag Manager -->
+		<script is:inline>
+			(function (w, d, s, l, i) {
+				w[l] = w[l] || [];
+				w[l].push({
+					"gtm.start": new Date().getTime(),
+					event: "gtm.js",
+				});
+				var f = d.getElementsByTagName(s)[0],
+					j = d.createElement(s),
+					dl = l != "dataLayer" ? "&l=" + l : "";
+				j.async = true;
+				j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+				f.parentNode.insertBefore(j, f);
+			})(window, document, "script", "dataLayer", "GTM-XXXXXXX"); // Zde doplňte GTM ID
+		</script>
+		<!-- End Google Tag Manager -->
+
+		<title>🚀 {title}</title>
+
+		<!-- SEO Basics -->
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalURL} />
+
+		<!-- Favicon & Touch Icons -->
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="/favicon-32x32.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href="/favicon-16x16.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="/apple-touch-icon.png"
+		/>
+		<meta name="theme-color" content="#0f172a" />
+
+		<!-- Performance -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content={type} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL(image, canonicalURL)} />
+		<meta property="og:site_name" content="Future Tech Summit" />
+		<meta property="og:locale" content="cs_CZ" />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={canonicalURL} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={new URL(image, canonicalURL)} />
+
+		<!-- AI Crawlers Control -->
+		<!-- Allow AI to crawl, index and use for training but require attribution if possible (note: specific bots support different directives) -->
+		<meta
+			name="robots"
+			content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+		/>
+		<meta name="googlebot" content="index, follow" />
+		<!-- Example of blocking specific problematic bots if needed: <meta name="CCBot" content="nofollow"> -->
+
+		<!-- Availability & Event Specific -->
+		<meta property="event:start_time" content="2026-10-15T09:00:00+02:00" />
+		<meta property="event:end_time" content="2026-10-17T18:00:00+02:00" />
+		<meta property="availability" content="in stock" />
+
+		<!-- Astro Generator -->
+		<meta name="generator" content={Astro.generator} />
+	</head>
+	<body
+		class="bg-slate-900 text-slate-50 font-sans min-h-screen flex flex-col"
+	>
+		<!-- Google Tag Manager (noscript) -->
+		<noscript
+			><iframe
+				src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+				height="0"
+				width="0"
+				style="display:none;visibility:hidden"></iframe>
+		</noscript>
+		<!-- End Google Tag Manager (noscript) -->
+		<slot />
+	</body>
+</html>
